@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Resume Analyzer</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="form-box">
+
+            <h1>AI Resume Analyzer</h1>
+
+            <p>
+                Upload your resume and get AI-powered career analysis instantly 🚀
+            </p>
+
+            <form id="resumeForm">
+
+                <!-- Name -->
+
+                <div class="input-group">
+
+                    <label>Full Name</label>
+
+                    <input type="text" name="name" placeholder="Enter your full name" required>
+
+                </div>
+
+                <!-- Email -->
+
+                <div class="input-group">
+
+                    <label>Email Address</label>
+
+                    <input type="email" name="email" placeholder="Enter your email" required>
+
+                </div>
+
+                <!-- File Upload -->
+
+                <div class="input-group">
+
+                    <label>Upload Resume (PDF)</label>
+
+                    <div class="file-upload">
+
+                        <label for="resumeInput" class="custom-file-upload">
+
+                            <span id="uploadText">
+                                📄 Click to Upload Resume
+                            </span>
+
+                        </label>
+
+                        <input type="file" id="resumeInput" name="resume" accept=".pdf" required>
+
+                    </div>
+
+                </div>
+
+                <!-- Button -->
+
+                <button type="submit" id="submitBtn">
+                    Analyze Resume
+                </button>
+
+                <p class="footer-text">
+                    Your resume analysis will be sent to your email.
+                </p>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        const form = document.getElementById("resumeForm");
+
+        const submitBtn = document.getElementById("submitBtn");
+
+        form.addEventListener("submit", async (e) => {
+
+            e.preventDefault();
+
+            submitBtn.innerText = "Analyzing...";
+
+            submitBtn.disabled = true;
+
+            const formData = new FormData(form);
+
+            try {
+
+                const response = await fetch(
+                    "https://yashvantrrajput.app.n8n.cloud/webhook/resume-analyzer",
+                    {
+                        method: "POST",
+                        body: formData
+                    }
+                );
+
+                const result = await response.json();
+
+                alert("Resume analysis sent successfully 🚀");
+
+                console.log(result);
+
+                form.reset();
+
+            }
+
+            catch (error) {
+
+                alert("Something went wrong!");
+
+                console.error(error);
+
+            }
+
+            finally {
+
+                submitBtn.innerText = "Analyze Resume";
+
+                submitBtn.disabled = false;
+
+            }
+
+        });
+
+        const resumeInput = document.getElementById("resumeInput");
+
+        const uploadText = document.getElementById("uploadText");
+
+        resumeInput.addEventListener("change", () => {
+
+            if (resumeInput.files.length > 0) {
+
+                uploadText.innerText =
+                    `📄 ${resumeInput.files[0].name}`;
+
+            }
+
+        });
+
+    </script>
+
+</body>
+
+</html>
